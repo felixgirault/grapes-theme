@@ -283,7 +283,13 @@
 			"$description": "Quotes around strings"
 		},
 		"operator": {
-			"$value": "{palette.rose}"
+			"$value": "{palette.rose}",
+			"$description": "Upright, even where grammars scope operators as keywords",
+			"$extensions": {
+				"com.github.felixgirault.grapes": {
+					"fontStyle": "normal"
+				}
+			}
 		}
 	},
 	"markup": {

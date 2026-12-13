@@ -42,8 +42,15 @@
 			}
 		},
 		{
-			"name": "Punctuation and comments",
-			"scope": "meta.brace,punctuation,punctuation.section.embedded.end,comment,keyword.operator.class,keyword.operator.access.dot.rust,meta.parameter-clause.swift",
+			"name": "Comments",
+			"scope": "comment",
+			"settings": {
+				"foreground": "#7b8ea2"
+			}
+		},
+		{
+			"name": "Punctuation",
+			"scope": "meta.brace,punctuation,punctuation.section.embedded.end,keyword.operator.class,keyword.operator.access.dot.rust,meta.parameter-clause.swift",
 			"settings": {
 				"foreground": "#7b8ea2"
 			}
@@ -108,10 +115,10 @@
 		},
 		{
 			"name": "String quotes",
-			 "scope": "punctuation.definition.string",
-			 "settings": {
-				  "foreground": "#57862d"
-			 }
+			"scope": "punctuation.definition.string",
+			"settings": {
+				"foreground": "#57862d"
+			}
 		},
 		{
 			"name": "DOM Elements",

@@ -15,3 +15,12 @@ A calm and clutter-free theme for VSCode, originally based on [DuoTone](https://
 ### PHP
 
 ![](https://raw.githubusercontent.com/felixgirault/grapes-theme/master/examples/php.png)
+
+## Development
+
+Colors live in `grapes.tokens.json`, in the [Design Tokens](https://www.designtokens.org/TR/2025.10/) format: a raw palette, and roles (`syntax.keyword`, `ui.selection`…) that reference it.
+Editor themes are generated from it, never edited by hand:
+
+1. Edit `grapes.tokens.json`, or the role-to-scope mapping in `build/vscode.mjs`.
+2. Run `npm run build` to regenerate `themes/`.
+3. Run `npm test`: it also fails when a generated theme is out of date.

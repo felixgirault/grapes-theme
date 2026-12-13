@@ -16,6 +16,10 @@
     "engines": {
         "vscode": "^1.60.0"
     },
+    "scripts": {
+        "build": "node build/build.mjs",
+        "test": "node --test && node build/build.mjs --check"
+    },
     "categories": [
         "Themes"
     ],

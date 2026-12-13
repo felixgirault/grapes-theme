@@ -4,3 +4,5 @@
 vsc-extension-quickstart.md
 examples/**
 .github/**
+build/**
+*.tokens.json
