@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { colorAt, extensionKey, hexFromColor, styleAt } from './tokens.mjs';
+import {
+	colorAt,
+	extensionKey,
+	fontWeightFromValue,
+	hexFromColor,
+	styleAt
+} from './tokens.mjs';
 
 const tokens = {
 	palette: {
@@ -60,15 +66,54 @@ test('rejects a hex fallback that disagrees with the components', () => {
 	);
 });
 
-test('rejects components outside 0 to 1', () => {
+test('rejects components and alpha outside 0 to 1', () => {
 	assert.throws(
 		() => hexFromColor({ colorSpace: 'srgb', components: [1.2, 0, 0] }),
-		/Color component 1.2 is not a number from 0 to 1/
+		/Color component 1\.2 is not a number from 0 to 1/
 	);
 	assert.throws(
 		() => hexFromColor({ colorSpace: 'srgb', components: ['none', 0, 0] }),
 		/Color component none/
 	);
+	assert.throws(
+		() =>
+			hexFromColor({ colorSpace: 'srgb', components: [0, 0, 0], alpha: 1.5 }),
+		/Alpha 1\.5 is not a number from 0 to 1/
+	);
+});
+
+test('rejects anything but 3 components', () => {
+	assert.throws(
+		() => hexFromColor({ colorSpace: 'srgb', components: [1, 0] }),
+		/Color components must be a list of 3 numbers/
+	);
+	assert.throws(
+		() => hexFromColor({ colorSpace: 'srgb' }),
+		/Color components must be a list of 3 numbers/
+	);
+});
+
+test('names the token whose color fails', () => {
+	const broken = {
+		palette: {
+			cyan: {
+				$value: { colorSpace: 'srgb', components: [0, 0, 0], hex: '#ffffff' }
+			}
+		}
+	};
+
+	assert.throws(
+		() => colorAt(broken, 'palette.cyan'),
+		/^Error: Token "palette\.cyan": Hex #ffffff does not match/
+	);
+});
+
+test('reads DTCG font weights, numbers or names', () => {
+	assert.equal(fontWeightFromValue(700), 700);
+	assert.equal(fontWeightFromValue('semi-bold'), 600);
+	assert.equal(fontWeightFromValue('normal'), 400);
+	assert.throws(() => fontWeightFromValue('Bold'), /Unsupported font weight "Bold"/);
+	assert.throws(() => fontWeightFromValue(1001), /Unsupported font weight "1001"/);
 });
 
 test('reads the style extension, empty when absent', () => {

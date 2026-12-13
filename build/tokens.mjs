@@ -61,9 +61,9 @@ const resolvedValue = (tokens, value) => {
 	return value;
 };
 
-const hexFromUnit = (unit) => {
+const hexFromUnit = (unit, label) => {
 	if (!(typeof unit === 'number' && unit >= 0 && unit <= 1)) {
-		throw new Error(`Color component ${unit} is not a number from 0 to 1`);
+		throw new Error(`${label} ${unit} is not a number from 0 to 1`);
 	}
 
 	return Math.round(unit * 255)
@@ -76,18 +76,66 @@ export const hexFromColor = ({ colorSpace, components, alpha = 1, hex }) => {
 		throw new Error(`Unsupported color space "${colorSpace}"`);
 	}
 
-	const rgb = `#${components.map(hexFromUnit).join('')}`;
+	if (!(Array.isArray(components) && components.length === 3)) {
+		throw new Error('Color components must be a list of 3 numbers');
+	}
+
+	const rgb = `#${components.map((unit) => hexFromUnit(unit, 'Color component')).join('')}`;
 
 	// The hex fallback is for readers; components are what gets built.
-	if (hex !== undefined && hex.toLowerCase() !== rgb) {
+	if (hex !== undefined && String(hex).toLowerCase() !== rgb) {
 		throw new Error(`Hex ${hex} does not match components (${rgb})`);
 	}
 
-	return alpha === 1 ? rgb : rgb + hexFromUnit(alpha);
+	return alpha === 1 ? rgb : rgb + hexFromUnit(alpha, 'Alpha');
+};
+
+export const withTokenPath = (path, read) => {
+	try {
+		return read();
+	} catch (error) {
+		throw new Error(`Token "${path}": ${error.message}`, { cause: error });
+	}
 };
 
 export const colorAt = (tokens, path) =>
-	hexFromColor(resolvedValue(tokens, tokenAt(tokens, path).$value));
+	withTokenPath(path, () =>
+		hexFromColor(resolvedValue(tokens, tokenAt(tokens, path).$value))
+	);
 
 export const styleAt = (tokens, path) =>
 	tokenAt(tokens, path).$extensions?.[extensionKey] ?? {};
+
+// @see https://www.designtokens.org/TR/2025.10/format/#font-weight
+const fontWeightsByName = {
+	thin: 100,
+	hairline: 100,
+	'extra-light': 200,
+	'ultra-light': 200,
+	light: 300,
+	normal: 400,
+	regular: 400,
+	book: 400,
+	medium: 500,
+	'semi-bold': 600,
+	'demi-bold': 600,
+	bold: 700,
+	'extra-bold': 800,
+	'ultra-bold': 800,
+	black: 900,
+	heavy: 900,
+	'extra-black': 950,
+	'ultra-black': 950
+};
+
+export const fontWeightFromValue = (value) => {
+	if (typeof value === 'number' && value >= 1 && value <= 1000) {
+		return value;
+	}
+
+	if (Object.hasOwn(fontWeightsByName, value)) {
+		return fontWeightsByName[value];
+	}
+
+	throw new Error(`Unsupported font weight "${value}"`);
+};

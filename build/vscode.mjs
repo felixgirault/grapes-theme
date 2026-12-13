@@ -1,4 +1,9 @@
-import { colorAt, styleAt } from './tokens.mjs';
+import {
+	colorAt,
+	fontWeightFromValue,
+	styleAt,
+	withTokenPath
+} from './tokens.mjs';
 
 const workbenchRoles = {
 	'editor.background': 'ui.background',
@@ -222,14 +227,13 @@ export const fontStyleFromStyle = ({ fontStyle, fontWeight }) => {
 		throw new Error(`Unsupported font style "${fontStyle}"`);
 	}
 
-	if (![undefined, 400, 700].includes(fontWeight)) {
-		throw new Error(`Unsupported font weight "${fontWeight}", use 400 or 700`);
-	}
+	// VS Code only knows bold or not: semi-bold and heavier render bold.
+	const isBold =
+		fontWeight !== undefined && fontWeightFromValue(fontWeight) >= 600;
 
-	const parts = [
-		fontStyle === 'italic' && 'italic',
-		fontWeight === 700 && 'bold'
-	].filter(Boolean);
+	const parts = [fontStyle === 'italic' && 'italic', isBold && 'bold'].filter(
+		Boolean
+	);
 
 	if (parts.length > 0) {
 		return parts.join(' ');
@@ -239,7 +243,9 @@ export const fontStyleFromStyle = ({ fontStyle, fontWeight }) => {
 };
 
 const settingsFromRole = (tokens, role) => {
-	const fontStyle = fontStyleFromStyle(styleAt(tokens, role));
+	const fontStyle = withTokenPath(role, () =>
+		fontStyleFromStyle(styleAt(tokens, role))
+	);
 	const foreground = colorAt(tokens, role);
 
 	return fontStyle ? { fontStyle, foreground } : { foreground };
