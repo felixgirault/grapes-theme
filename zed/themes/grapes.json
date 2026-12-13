@@ -41,7 +41,8 @@
 				"editor.invisible": "#313943",
 				"editor.indent_guide": "#313943",
 				"editor.indent_guide_active": "#627487",
-				"search.match_background": "#8cd6d822",
+				"editor.document_highlight.read_background": "#8cd6d822",
+				"search.match_background": "#8cd6d844",
 				"terminal.background": "#20262c",
 				"terminal.foreground": "#f2f4f6",
 				"accents": [
