@@ -38,6 +38,7 @@ const styleRoles = {
 	'editor.indent_guide_active': 'ui.border',
 	// VS Code's selection-match color highlights other occurrences.
 	'editor.document_highlight.read_background': 'ui.selection-match',
+	'editor.document_highlight.write_background': 'ui.selection-match',
 	'search.match_background': 'ui.selection',
 	'terminal.background': 'ui.background',
 	'terminal.foreground': 'ui.foreground'
