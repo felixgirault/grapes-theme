@@ -58,7 +58,7 @@
 		},
 		{
 			"name": "Function calls",
-			"scope": "entity.name.function,support.function,source.sql",
+			"scope": "entity.name.function,support.function",
 			"settings": {
 				"foreground": "#c6c5eb"
 			}
