@@ -217,10 +217,18 @@ const emphasisRules = [
 	}
 ];
 
-const fontStyleFromStyle = ({ fontStyle, fontWeight }) => {
+export const fontStyleFromStyle = ({ fontStyle, fontWeight }) => {
+	if (![undefined, 'normal', 'italic'].includes(fontStyle)) {
+		throw new Error(`Unsupported font style "${fontStyle}"`);
+	}
+
+	if (![undefined, 400, 700].includes(fontWeight)) {
+		throw new Error(`Unsupported font weight "${fontWeight}", use 400 or 700`);
+	}
+
 	const parts = [
 		fontStyle === 'italic' && 'italic',
-		fontWeight >= 700 && 'bold'
+		fontWeight === 700 && 'bold'
 	].filter(Boolean);
 
 	if (parts.length > 0) {
