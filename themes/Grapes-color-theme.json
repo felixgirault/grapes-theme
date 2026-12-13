@@ -151,7 +151,7 @@
 			}
 		},
 		{
-			"name": "Markdown link URL",
+			"name": "Markdown link text",
 			"scope": "string.other.link.title.markdown",
 			"settings": {
 				"foreground": "#bd9bdd"
