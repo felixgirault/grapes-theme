@@ -116,6 +116,34 @@ test('reads DTCG font weights, numbers or names', () => {
 	assert.throws(() => fontWeightFromValue(1001), /Unsupported font weight "1001"/);
 });
 
+test('reads font weights in styles as numbers', () => {
+	const styled = {
+		syntax: {
+			heading: {
+				$value: '#ffffff',
+				$extensions: { [extensionKey]: { fontWeight: 'semi-bold' } }
+			}
+		}
+	};
+
+	assert.deepEqual(styleAt(styled, 'syntax.heading'), { fontWeight: 600 });
+});
+
+test('rejects styles the tokens do not allow, naming the token', () => {
+	const styled = (style) => ({
+		syntax: { keyword: { $value: '#ffffff', $extensions: { [extensionKey]: style } } }
+	});
+
+	assert.throws(
+		() => styleAt(styled({ fontStyle: 'oblique' }), 'syntax.keyword'),
+		/^Error: Token "syntax\.keyword": Unsupported font style "oblique", use normal or italic/
+	);
+	assert.throws(
+		() => styleAt(styled({ fontWeight: 'boldest' }), 'syntax.keyword'),
+		/Unsupported font weight "boldest"/
+	);
+});
+
 test('reads the style extension, empty when absent', () => {
 	assert.deepEqual(styleAt(tokens, 'syntax.keyword'), { fontStyle: 'italic' });
 	assert.deepEqual(styleAt(tokens, 'ui.cursor'), {});

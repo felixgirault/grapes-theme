@@ -103,8 +103,24 @@ export const colorAt = (tokens, path) =>
 		hexFromColor(resolvedValue(tokens, tokenAt(tokens, path).$value))
 	);
 
+const styleFromExtension = ({ fontStyle, fontWeight } = {}) => {
+	if (![undefined, 'normal', 'italic'].includes(fontStyle)) {
+		throw new Error(`Unsupported font style "${fontStyle}", use normal or italic`);
+	}
+
+	return {
+		...(fontStyle !== undefined && { fontStyle }),
+		...(fontWeight !== undefined && {
+			fontWeight: fontWeightFromValue(fontWeight)
+		})
+	};
+};
+
+// The style of a role, with its font weight as a number.
 export const styleAt = (tokens, path) =>
-	tokenAt(tokens, path).$extensions?.[extensionKey] ?? {};
+	withTokenPath(path, () =>
+		styleFromExtension(tokenAt(tokens, path).$extensions?.[extensionKey])
+	);
 
 // @see https://www.designtokens.org/TR/2025.10/format/#font-weight
 const fontWeightsByName = {

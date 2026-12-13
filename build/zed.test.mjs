@@ -15,7 +15,7 @@ test('maps token styles to Zed highlight styles', () => {
 	assert.deepEqual(highlightFromStyle({ fontStyle: 'normal' }), {
 		font_style: 'normal'
 	});
-	assert.deepEqual(highlightFromStyle({ fontWeight: 'semi-bold' }), {
+	assert.deepEqual(highlightFromStyle({ fontWeight: 600 }), {
 		font_weight: 600
 	});
 });
@@ -24,13 +24,6 @@ test('rounds font weights to the hundreds Zed accepts', () => {
 	assert.deepEqual(highlightFromStyle({ fontWeight: 950 }), { font_weight: 900 });
 	assert.deepEqual(highlightFromStyle({ fontWeight: 1 }), { font_weight: 100 });
 	assert.deepEqual(highlightFromStyle({ fontWeight: 649 }), { font_weight: 600 });
-});
-
-test('rejects styles Zed cannot render', () => {
-	assert.throws(
-		() => highlightFromStyle({ fontStyle: 'small-caps' }),
-		/Unsupported font style "small-caps"/
-	);
 });
 
 test('builds the Grapes tokens into valid Zed colors', () => {

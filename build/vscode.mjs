@@ -1,10 +1,5 @@
 import { emphasisStyles } from './emphasis.mjs';
-import {
-	colorAt,
-	fontWeightFromValue,
-	styleAt,
-	withTokenPath
-} from './tokens.mjs';
+import { colorAt, styleAt } from './tokens.mjs';
 
 const workbenchRoles = {
 	'editor.background': 'ui.background',
@@ -224,33 +219,24 @@ const tokenColorFromEmphasisRule = ({ name, scope, style }) => ({
 	settings: { fontStyle: fontStyleFromStyle(emphasisStyles[style]) }
 });
 
+// An empty string is VS Code's way to reset a style inherited from a
+// broader scope, so a role that sets any style always writes one.
 export const fontStyleFromStyle = ({ fontStyle, fontWeight }) => {
-	if (![undefined, 'normal', 'italic'].includes(fontStyle)) {
-		throw new Error(`Unsupported font style "${fontStyle}"`);
+	if (fontStyle === undefined && fontWeight === undefined) {
+		return undefined;
 	}
 
 	// VS Code only knows bold or not: semi-bold and heavier render bold.
-	const isBold =
-		fontWeight !== undefined && fontWeightFromValue(fontWeight) >= 600;
-
-	const parts = [fontStyle === 'italic' && 'italic', isBold && 'bold'].filter(
-		Boolean
-	);
-
-	if (parts.length > 0) {
-		return parts.join(' ');
-	}
-
-	return fontStyle === 'normal' ? 'normal' : undefined;
+	return [fontStyle === 'italic' && 'italic', fontWeight >= 600 && 'bold']
+		.filter(Boolean)
+		.join(' ');
 };
 
 const settingsFromRole = (tokens, role) => {
-	const fontStyle = withTokenPath(role, () =>
-		fontStyleFromStyle(styleAt(tokens, role))
-	);
+	const fontStyle = fontStyleFromStyle(styleAt(tokens, role));
 	const foreground = colorAt(tokens, role);
 
-	return fontStyle ? { fontStyle, foreground } : { foreground };
+	return fontStyle === undefined ? { foreground } : { fontStyle, foreground };
 };
 
 const tokenColorFromRule = (tokens, { name, role, scopes }) => {

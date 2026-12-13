@@ -132,7 +132,7 @@
 			"name": "Operators",
 			"scope": "keyword.operator,support.variable.object,keyword.control.anchor.regexp,entity.name.operator.cpp",
 			"settings": {
-				"fontStyle": "normal",
+				"fontStyle": "",
 				"foreground": "#d3807d"
 			}
 		},

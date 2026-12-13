@@ -1,10 +1,5 @@
 import { emphasisStyles } from './emphasis.mjs';
-import {
-	colorAt,
-	fontWeightFromValue,
-	styleAt,
-	withTokenPath
-} from './tokens.mjs';
+import { colorAt, styleAt } from './tokens.mjs';
 
 const styleRoles = {
 	background: 'ui.background',
@@ -99,25 +94,19 @@ const emphasisNames = {
 };
 
 // Zed only accepts weights in hundreds, from 100 to 900.
-const zedFontWeightFromValue = (value) =>
-	Math.min(900, Math.max(100, Math.round(fontWeightFromValue(value) / 100) * 100));
+const zedFontWeightFromWeight = (weight) =>
+	Math.min(900, Math.max(100, Math.round(weight / 100) * 100));
 
-export const highlightFromStyle = ({ fontStyle, fontWeight }) => {
-	if (![undefined, 'normal', 'italic'].includes(fontStyle)) {
-		throw new Error(`Unsupported font style "${fontStyle}"`);
-	}
-
-	return {
-		...(fontStyle && { font_style: fontStyle }),
-		...(fontWeight !== undefined && {
-			font_weight: zedFontWeightFromValue(fontWeight)
-		})
-	};
-};
+export const highlightFromStyle = ({ fontStyle, fontWeight }) => ({
+	...(fontStyle !== undefined && { font_style: fontStyle }),
+	...(fontWeight !== undefined && {
+		font_weight: zedFontWeightFromWeight(fontWeight)
+	})
+});
 
 const highlightFromRole = (tokens, role) => ({
 	color: colorAt(tokens, role),
-	...withTokenPath(role, () => highlightFromStyle(styleAt(tokens, role)))
+	...highlightFromStyle(styleAt(tokens, role))
 });
 
 const mappedValues = (roles, valueFromRole) =>
