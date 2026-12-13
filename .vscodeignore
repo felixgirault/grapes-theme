@@ -7,3 +7,4 @@ examples/**
 build/**
 *.tokens.json
 docs/**
+zed/**

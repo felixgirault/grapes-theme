@@ -1,0 +1,205 @@
+{
+	"$schema": "https://zed.dev/schema/themes/v0.2.0.json",
+	"name": "Grapes",
+	"author": "Félix Girault",
+	"themes": [
+		{
+			"name": "Grapes",
+			"appearance": "dark",
+			"style": {
+				"background": "#20262c",
+				"surface.background": "#283037",
+				"elevated_surface.background": "#283037",
+				"panel.background": "#20262c",
+				"editor.background": "#20262c",
+				"editor.gutter.background": "#20262c",
+				"title_bar.background": "#20262c",
+				"status_bar.background": "#20262c",
+				"toolbar.background": "#20262c",
+				"tab_bar.background": "#283037",
+				"tab.inactive_background": "#283037",
+				"tab.active_background": "#20262c",
+				"element.hover": "#283037",
+				"element.selected": "#313943",
+				"ghost_element.hover": "#283037",
+				"ghost_element.selected": "#313943",
+				"border": "#627487",
+				"border.variant": "#313943",
+				"border.focused": "#8cd6d8",
+				"border.selected": "#8cd6d8",
+				"text": "#f2f4f6",
+				"text.muted": "#d0d6dd",
+				"text.placeholder": "#7b8ea2",
+				"text.disabled": "#7b8ea2",
+				"text.accent": "#8cd6d8",
+				"editor.foreground": "#f2f4f6",
+				"editor.line_number": "#627487",
+				"editor.active_line_number": "#d0d6dd",
+				"editor.active_line.background": "#283037",
+				"editor.wrap_guide": "#313943",
+				"editor.active_wrap_guide": "#313943",
+				"editor.invisible": "#313943",
+				"editor.indent_guide": "#313943",
+				"editor.indent_guide_active": "#627487",
+				"search.match_background": "#8cd6d822",
+				"terminal.background": "#20262c",
+				"terminal.foreground": "#f2f4f6",
+				"accents": [
+					"#627487",
+					"#e27ab9",
+					"#afa747",
+					"#4fb1d3",
+					"#e4885e",
+					"#55b991"
+				],
+				"players": [
+					{
+						"cursor": "#8cd6d8",
+						"background": "#8cd6d8",
+						"selection": "#8cd6d844"
+					}
+				],
+				"syntax": {
+					"attribute": {
+						"color": "#bd9bdd"
+					},
+					"boolean": {
+						"color": "#8cd6d8"
+					},
+					"comment": {
+						"color": "#7b8ea2"
+					},
+					"comment.doc": {
+						"color": "#7b8ea2"
+					},
+					"constant": {
+						"color": "#8cd6d8"
+					},
+					"constructor": {
+						"color": "#86b0de"
+					},
+					"embedded": {
+						"color": "#f2f4f6"
+					},
+					"enum": {
+						"color": "#86b0de"
+					},
+					"function": {
+						"color": "#c6c5eb"
+					},
+					"hint": {
+						"color": "#7b8ea2"
+					},
+					"keyword": {
+						"color": "#9c9bdd",
+						"font_style": "italic"
+					},
+					"label": {
+						"color": "#f2f4f6"
+					},
+					"link_text": {
+						"color": "#bd9bdd"
+					},
+					"link_uri": {
+						"color": "#7b8ea2"
+					},
+					"namespace": {
+						"color": "#86b0de"
+					},
+					"number": {
+						"color": "#8cd6d8"
+					},
+					"operator": {
+						"color": "#d3807d",
+						"font_style": "normal"
+					},
+					"predictive": {
+						"color": "#7b8ea2"
+					},
+					"preproc": {
+						"color": "#9c9bdd",
+						"font_style": "italic"
+					},
+					"primary": {
+						"color": "#f2f4f6"
+					},
+					"property": {
+						"color": "#bd9bdd"
+					},
+					"punctuation": {
+						"color": "#7b8ea2"
+					},
+					"punctuation.bracket": {
+						"color": "#7b8ea2"
+					},
+					"punctuation.delimiter": {
+						"color": "#7b8ea2"
+					},
+					"punctuation.list_marker": {
+						"color": "#7b8ea2"
+					},
+					"punctuation.markup": {
+						"color": "#7b8ea2"
+					},
+					"punctuation.special": {
+						"color": "#7b8ea2"
+					},
+					"selector": {
+						"color": "#86b0de",
+						"font_weight": 700
+					},
+					"selector.pseudo": {
+						"color": "#bd9bdd"
+					},
+					"string": {
+						"color": "#a6d37d"
+					},
+					"string.escape": {
+						"color": "#8cd6d8"
+					},
+					"string.regex": {
+						"color": "#a6d37d"
+					},
+					"string.special": {
+						"color": "#a6d37d"
+					},
+					"string.special.symbol": {
+						"color": "#8cd6d8"
+					},
+					"tag": {
+						"color": "#86b0de",
+						"font_weight": 700
+					},
+					"text.literal": {
+						"color": "#f2f4f6"
+					},
+					"title": {
+						"color": "#86b0de"
+					},
+					"type": {
+						"color": "#86b0de"
+					},
+					"variable": {
+						"color": "#f2f4f6"
+					},
+					"variable.parameter": {
+						"color": "#f2f4f6"
+					},
+					"variable.special": {
+						"color": "#7b8ea2",
+						"font_weight": 700
+					},
+					"variant": {
+						"color": "#8cd6d8"
+					},
+					"emphasis": {
+						"font_style": "italic"
+					},
+					"emphasis.strong": {
+						"font_weight": 700
+					}
+				}
+			}
+		}
+	]
+}

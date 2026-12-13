@@ -157,6 +157,10 @@
 			"$value": "{palette.mist}",
 			"$description": "Side bar text"
 		},
+		"foreground-faint": {
+			"$value": "{palette.slate}",
+			"$description": "Placeholders, disabled items"
+		},
 		"line-highlight": {
 			"$value": "{palette.night-raised}",
 			"$description": "Current line"
