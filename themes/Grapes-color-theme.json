@@ -1,6 +1,12 @@
 {
 	"$schema": "vscode://schemas/color-theme",
 	"type": "dark",
+	"semanticHighlighting": true,
+	"semanticTokenColors": {
+		"enumMember": "#8cd6d8",
+		"variable.readonly": "#8cd6d8",
+		"property.readonly": "#8cd6d8"
+	},
 	"colors": {
 		"editor.background": "#20262c",
 		"editor.foreground": "#f2f4f6",
