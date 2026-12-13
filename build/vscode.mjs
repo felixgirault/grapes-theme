@@ -1,3 +1,4 @@
+import { emphasisStyles } from './emphasis.mjs';
 import {
 	colorAt,
 	fontWeightFromValue,
@@ -208,19 +209,20 @@ const scopeRules = [
 	}
 ];
 
-// Style-only rules: markup keeps its emphasis whatever the palette.
 const emphasisRules = [
-	{
-		name: 'Markdown bold',
-		scope: 'markup.bold.markdown',
-		settings: { fontStyle: 'bold' }
-	},
+	{ name: 'Markdown bold', scope: 'markup.bold.markdown', style: 'strong' },
 	{
 		name: 'Markdown italic',
 		scope: 'markup.italic.markdown',
-		settings: { fontStyle: 'italic' }
+		style: 'emphasis'
 	}
 ];
+
+const tokenColorFromEmphasisRule = ({ name, scope, style }) => ({
+	name,
+	scope,
+	settings: { fontStyle: fontStyleFromStyle(emphasisStyles[style]) }
+});
 
 export const fontStyleFromStyle = ({ fontStyle, fontWeight }) => {
 	if (![undefined, 'normal', 'italic'].includes(fontStyle)) {
@@ -272,6 +274,6 @@ export const vscodeThemeFromTokens = (tokens) => ({
 	colors: colorsFromRoles(tokens, workbenchRoles),
 	tokenColors: [
 		...scopeRules.map((rule) => tokenColorFromRule(tokens, rule)),
-		...emphasisRules
+		...emphasisRules.map(tokenColorFromEmphasisRule)
 	]
 });
