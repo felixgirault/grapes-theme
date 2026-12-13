@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { colorAt, hexFromColor, styleAt } from './tokens.mjs';
-
-const extensionKey = 'com.github.felixgirault.grapes';
+import { colorAt, extensionKey, hexFromColor, styleAt } from './tokens.mjs';
 
 const tokens = {
 	palette: {
@@ -49,6 +47,27 @@ test('rejects color spaces other than sRGB', () => {
 	assert.throws(
 		() => hexFromColor({ colorSpace: 'oklch', components: [0.5, 0.1, 200] }),
 		/Unsupported color space "oklch"/
+	);
+});
+
+test('rejects a hex fallback that disagrees with the components', () => {
+	const cyan = { colorSpace: 'srgb', components: [0.549, 0.8392, 0.8471] };
+
+	assert.equal(hexFromColor({ ...cyan, hex: '#8CD6D8' }), '#8cd6d8');
+	assert.throws(
+		() => hexFromColor({ ...cyan, hex: '#a0a0ff' }),
+		/Hex #a0a0ff does not match components \(#8cd6d8\)/
+	);
+});
+
+test('rejects components outside 0 to 1', () => {
+	assert.throws(
+		() => hexFromColor({ colorSpace: 'srgb', components: [1.2, 0, 0] }),
+		/Color component 1.2 is not a number from 0 to 1/
+	);
+	assert.throws(
+		() => hexFromColor({ colorSpace: 'srgb', components: ['none', 0, 0] }),
+		/Color component none/
 	);
 });
 

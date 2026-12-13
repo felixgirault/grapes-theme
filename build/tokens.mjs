@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const extensionKey = 'com.github.felixgirault.grapes';
+export const extensionKey = 'com.github.felixgirault.grapes';
 
 export const readTokens = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
@@ -61,17 +61,27 @@ const resolvedValue = (tokens, value) => {
 	return value;
 };
 
-const hexFromUnit = (unit) =>
-	Math.round(unit * 255)
+const hexFromUnit = (unit) => {
+	if (!(typeof unit === 'number' && unit >= 0 && unit <= 1)) {
+		throw new Error(`Color component ${unit} is not a number from 0 to 1`);
+	}
+
+	return Math.round(unit * 255)
 		.toString(16)
 		.padStart(2, '0');
+};
 
-export const hexFromColor = ({ colorSpace, components, alpha = 1 }) => {
+export const hexFromColor = ({ colorSpace, components, alpha = 1, hex }) => {
 	if (colorSpace !== 'srgb') {
 		throw new Error(`Unsupported color space "${colorSpace}"`);
 	}
 
 	const rgb = `#${components.map(hexFromUnit).join('')}`;
+
+	// The hex fallback is for readers; components are what gets built.
+	if (hex !== undefined && hex.toLowerCase() !== rgb) {
+		throw new Error(`Hex ${hex} does not match components (${rgb})`);
+	}
 
 	return alpha === 1 ? rgb : rgb + hexFromUnit(alpha);
 };
