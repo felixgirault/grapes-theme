@@ -43,7 +43,7 @@
 		},
 		{
 			"name": "Punctuation and comments",
-			"scope": "meta.brace,punctuation,punctuation.section.embedded.end,comment,constant.character.escape,keyword.operator.class,keyword.operator.access.dot.rust,meta.parameter-clause.swift",
+			"scope": "meta.brace,punctuation,punctuation.section.embedded.end,comment,keyword.operator.class,keyword.operator.access.dot.rust,meta.parameter-clause.swift",
 			"settings": {
 				"foreground": "#7b8ea2"
 			}
@@ -57,7 +57,7 @@
 		},
 		{
 			"name": "Constants",
-			"scope": "constant.other,constant.numeric,variable.other.constant,support.constant.core,support.constant.property-value,meta.property-value,constant.language,support.variable.dom,constant.keyword.clojure,support.constant.swift",
+			"scope": "constant.other,constant.character.escape,constant.numeric,variable.other.constant,support.constant.core,support.constant.property-value,meta.property-value,constant.language,support.variable.dom,constant.keyword.clojure,support.constant.swift",
 			"settings": {
 				"foreground": "#8cd6d8"
 			}
