@@ -6,3 +6,4 @@ examples/**
 .github/**
 build/**
 *.tokens.json
+docs/**
