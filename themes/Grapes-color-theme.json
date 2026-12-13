@@ -71,7 +71,7 @@
 		},
 		{
 			"name": "Types",
-			"scope": "storage.type,entity.name.type,support.class.builtin,meta.type_params,meta.type.annotation,support.type.primitive,support.type.builtin,support.class,support.type.core,meta.class,keyword.other.type,meta.function.parameters.php,support.type.swift",
+			"scope": "storage.type,entity.name.type,meta.type.parameters,support.class.builtin,meta.type_params,meta.type.annotation,support.type.primitive,support.type.builtin,support.class,support.type.core,meta.class,keyword.other.type,meta.function.parameters.php,support.type.swift",
 			"settings": {
 				"foreground": "#86b0de"
 			}
@@ -82,13 +82,6 @@
 			"settings": {
 				"fontStyle": "bold",
 				"foreground": "#7b8ea2"
-			}
-		},
-		{
-			"name": "Type parameters",
-			"scope": "meta.type.parameters",
-			"settings": {
-				"foreground": "#d3807d"
 			}
 		},
 		{
