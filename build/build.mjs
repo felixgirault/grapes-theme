@@ -17,7 +17,10 @@ const outputs = [
 
 const isStale = ({ path, content }) => {
 	try {
-		return readFileSync(new URL(path, root), 'utf8') !== content;
+		// Git may check files out with CRLF line endings on Windows.
+		const written = readFileSync(new URL(path, root), 'utf8');
+
+		return written.replaceAll('\r\n', '\n') !== content;
 	} catch {
 		return true;
 	}
