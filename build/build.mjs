@@ -21,8 +21,12 @@ const isStale = ({ path, content }) => {
 		const written = readFileSync(new URL(path, root), 'utf8');
 
 		return written.replaceAll('\r\n', '\n') !== content;
-	} catch {
-		return true;
+	} catch (error) {
+		if (error.code === 'ENOENT') {
+			return true;
+		}
+
+		throw error;
 	}
 };
 
