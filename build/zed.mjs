@@ -18,7 +18,7 @@ const styleRoles = {
 	'element.selected': 'ui.guide',
 	'ghost_element.hover': 'ui.line-highlight',
 	'ghost_element.selected': 'ui.guide',
-	border: 'ui.border',
+	border: 'ui.guide',
 	'border.variant': 'ui.guide',
 	'border.focused': 'ui.cursor',
 	'border.selected': 'ui.cursor',

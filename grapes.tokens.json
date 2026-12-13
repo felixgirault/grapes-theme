@@ -167,7 +167,7 @@
 		},
 		"guide": {
 			"$value": "{palette.night-line}",
-			"$description": "Rulers and whitespace markers"
+			"$description": "Rulers, whitespace markers, borders between panels"
 		},
 		"border": {
 			"$value": "{palette.slate-dark}",
