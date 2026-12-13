@@ -14,7 +14,7 @@
         "theme": "dark"
     },
     "engines": {
-        "vscode": "^1.16.0"
+        "vscode": "^1.60.0"
     },
     "categories": [
         "Themes"
