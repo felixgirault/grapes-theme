@@ -1,0 +1,303 @@
+{
+	"$description": "Grapes theme tokens (DTCG 2025.10). Single source for every editor theme.",
+	"palette": {
+		"$type": "color",
+		"$description": "Raw colors. Roles below reference these; never use them directly in a generator.",
+		"night": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.1255, 0.149, 0.1725],
+				"hex": "#20262c"
+			},
+			"$description": "Editor and panel background"
+		},
+		"night-raised": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.1569, 0.1882, 0.2157],
+				"hex": "#283037"
+			}
+		},
+		"night-line": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.1922, 0.2235, 0.2627],
+				"hex": "#313943"
+			}
+		},
+		"slate-dark": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.3843, 0.4549, 0.5294],
+				"hex": "#627487"
+			}
+		},
+		"slate": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.4824, 0.5569, 0.6353],
+				"hex": "#7b8ea2"
+			}
+		},
+		"mist": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.8157, 0.8392, 0.8667],
+				"hex": "#d0d6dd"
+			}
+		},
+		"snow": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.949, 0.9569, 0.9647],
+				"hex": "#f2f4f6"
+			}
+		},
+		"cyan": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.549, 0.8392, 0.8471],
+				"hex": "#8cd6d8"
+			}
+		},
+		"blue": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.5255, 0.6902, 0.8706],
+				"hex": "#86b0de"
+			}
+		},
+		"lilac": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.6118, 0.6078, 0.8667],
+				"hex": "#9c9bdd"
+			}
+		},
+		"mauve": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.7412, 0.6078, 0.8667],
+				"hex": "#bd9bdd"
+			}
+		},
+		"lavender": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.7765, 0.7725, 0.9216],
+				"hex": "#c6c5eb"
+			}
+		},
+		"green": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.651, 0.8275, 0.4902],
+				"hex": "#a6d37d"
+			}
+		},
+		"moss": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.3412, 0.5255, 0.1765],
+				"hex": "#57862d"
+			}
+		},
+		"rose": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.8275, 0.502, 0.4902],
+				"hex": "#d3807d"
+			}
+		},
+		"pink": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.8863, 0.4784, 0.7255],
+				"hex": "#e27ab9"
+			}
+		},
+		"olive": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.6863, 0.6549, 0.2784],
+				"hex": "#afa747"
+			}
+		},
+		"sky": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.3098, 0.6941, 0.8275],
+				"hex": "#4fb1d3"
+			}
+		},
+		"orange": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.8941, 0.5333, 0.3686],
+				"hex": "#e4885e"
+			}
+		},
+		"mint": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": [0.3333, 0.7255, 0.5686],
+				"hex": "#55b991"
+			}
+		}
+	},
+	"ui": {
+		"$type": "color",
+		"background": {
+			"$value": "{palette.night}"
+		},
+		"foreground": {
+			"$value": "{palette.snow}"
+		},
+		"foreground-muted": {
+			"$value": "{palette.mist}",
+			"$description": "Side bar text"
+		},
+		"line-highlight": {
+			"$value": "{palette.night-raised}",
+			"$description": "Current line"
+		},
+		"guide": {
+			"$value": "{palette.night-line}",
+			"$description": "Rulers and whitespace markers"
+		},
+		"border": {
+			"$value": "{palette.slate-dark}",
+			"$description": "Panel border"
+		},
+		"cursor": {
+			"$value": "{palette.cyan}"
+		},
+		"selection": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": {
+					"$ref": "#/palette/cyan/$value/components"
+				},
+				"alpha": 0.267
+			},
+			"$description": "Selected text"
+		},
+		"selection-match": {
+			"$value": {
+				"colorSpace": "srgb",
+				"components": {
+					"$ref": "#/palette/cyan/$value/components"
+				},
+				"alpha": 0.133
+			},
+			"$description": "Other occurrences of the selection"
+		}
+	},
+	"bracket": {
+		"$type": "color",
+		"$description": "Bracket pair colors, by nesting depth",
+		"level-1": {
+			"$value": "{palette.slate-dark}"
+		},
+		"level-2": {
+			"$value": "{palette.pink}"
+		},
+		"level-3": {
+			"$value": "{palette.olive}"
+		},
+		"level-4": {
+			"$value": "{palette.sky}"
+		},
+		"level-5": {
+			"$value": "{palette.orange}"
+		},
+		"level-6": {
+			"$value": "{palette.mint}"
+		}
+	},
+	"syntax": {
+		"$type": "color",
+		"text": {
+			"$value": "{palette.snow}",
+			"$description": "Default text and variables"
+		},
+		"comment": {
+			"$value": "{palette.slate}"
+		},
+		"punctuation": {
+			"$value": "{palette.slate}",
+			"$description": "Braces, commas, dots"
+		},
+		"self": {
+			"$value": "{palette.slate}",
+			"$description": "this, self, super",
+			"$extensions": {
+				"com.github.felixgirault.grapes": {
+					"fontWeight": 700
+				}
+			}
+		},
+		"keyword": {
+			"$value": "{palette.lilac}",
+			"$extensions": {
+				"com.github.felixgirault.grapes": {
+					"fontStyle": "italic"
+				}
+			}
+		},
+		"array-punctuation": {
+			"$value": "{palette.lilac}",
+			"$description": "Array brackets, when bracket pair colors are off"
+		},
+		"constant": {
+			"$value": "{palette.cyan}",
+			"$description": "Numbers, language constants, escape sequences"
+		},
+		"function": {
+			"$value": "{palette.lavender}",
+			"$description": "Function names and calls"
+		},
+		"type": {
+			"$value": "{palette.blue}",
+			"$description": "Types, classes, type parameters"
+		},
+		"tag": {
+			"$value": "{palette.blue}",
+			"$description": "HTML/XML tags, CSS id and class selectors",
+			"$extensions": {
+				"com.github.felixgirault.grapes": {
+					"fontWeight": 700
+				}
+			}
+		},
+		"property": {
+			"$value": "{palette.mauve}",
+			"$description": "Object keys, attributes, CSS properties"
+		},
+		"string": {
+			"$value": "{palette.green}",
+			"$description": "Strings and regular expressions"
+		},
+		"string-delimiter": {
+			"$value": "{palette.moss}",
+			"$description": "Quotes around strings"
+		},
+		"operator": {
+			"$value": "{palette.rose}"
+		}
+	},
+	"markup": {
+		"$type": "color",
+		"$description": "Markdown. Bold and italic text keep their style with no color of their own.",
+		"heading": {
+			"$value": "{palette.blue}"
+		},
+		"link-text": {
+			"$value": "{palette.mauve}"
+		},
+		"link-url": {
+			"$value": "{palette.slate}",
+			"$description": "URLs and list markers"
+		}
+	}
+}
