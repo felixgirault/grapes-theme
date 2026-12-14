@@ -171,7 +171,7 @@
 		},
 		"border": {
 			"$value": "{palette.slate-dark}",
-			"$description": "Panel border"
+			"$description": "Line numbers, active indent guide"
 		},
 		"cursor": {
 			"$value": "{palette.cyan}"
@@ -217,6 +217,58 @@
 		},
 		"level-6": {
 			"$value": "{palette.mint}"
+		}
+	},
+	"terminal": {
+		"$type": "color",
+		"$description": "ANSI colors. Bright ones reuse the normal hue except black and white: the palette has no lighter twins",
+		"black": {
+			"$value": "{palette.slate-dark}"
+		},
+		"red": {
+			"$value": "{palette.rose}"
+		},
+		"green": {
+			"$value": "{palette.green}"
+		},
+		"yellow": {
+			"$value": "{palette.olive}"
+		},
+		"blue": {
+			"$value": "{palette.blue}"
+		},
+		"magenta": {
+			"$value": "{palette.mauve}"
+		},
+		"cyan": {
+			"$value": "{palette.cyan}"
+		},
+		"white": {
+			"$value": "{palette.mist}"
+		},
+		"bright-black": {
+			"$value": "{palette.slate}"
+		},
+		"bright-red": {
+			"$value": "{terminal.red}"
+		},
+		"bright-green": {
+			"$value": "{terminal.green}"
+		},
+		"bright-yellow": {
+			"$value": "{terminal.yellow}"
+		},
+		"bright-blue": {
+			"$value": "{terminal.blue}"
+		},
+		"bright-magenta": {
+			"$value": "{terminal.magenta}"
+		},
+		"bright-cyan": {
+			"$value": "{terminal.cyan}"
+		},
+		"bright-white": {
+			"$value": "{palette.snow}"
 		}
 	},
 	"syntax": {
