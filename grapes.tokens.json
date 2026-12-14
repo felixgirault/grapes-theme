@@ -173,6 +173,13 @@
 			"$value": "{palette.slate-dark}",
 			"$description": "Line numbers, active indent guide"
 		},
+		"accent": {
+			"$value": "{palette.mauve}",
+			"$description": "Focus, links, buttons, active tabs and panels"
+		},
+		"accent-hover": {
+			"$value": "{palette.lavender}"
+		},
 		"cursor": {
 			"$value": "{palette.cyan}"
 		},
