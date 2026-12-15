@@ -39,7 +39,7 @@ const styleRoles = {
 	// VS Code's selection-match color highlights other occurrences.
 	'editor.document_highlight.read_background': 'ui.selection-match',
 	'editor.document_highlight.write_background': 'ui.selection-match',
-	'search.match_background': 'ui.selection',
+	'search.match_background': 'ui.search-match',
 	'terminal.background': 'ui.background',
 	'terminal.foreground': 'ui.foreground',
 	'terminal.ansi.background': 'ui.background',
