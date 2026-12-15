@@ -155,7 +155,7 @@
 		},
 		"foreground-muted": {
 			"$value": "{palette.mist}",
-			"$description": "Side bar text"
+			"$description": "Secondary text: side bar, title and status bars, inactive tabs"
 		},
 		"foreground-faint": {
 			"$value": "{palette.slate}",
@@ -163,19 +163,19 @@
 		},
 		"line-highlight": {
 			"$value": "{palette.night-raised}",
-			"$description": "Current line"
+			"$description": "Current line, and raised surfaces: tab bar, popups, inputs"
 		},
 		"guide": {
 			"$value": "{palette.night-line}",
 			"$description": "Rulers, whitespace markers, borders between panels"
 		},
-		"border": {
+		"gutter": {
 			"$value": "{palette.slate-dark}",
 			"$description": "Line numbers, active indent guide"
 		},
 		"accent": {
 			"$value": "{palette.mauve}",
-			"$description": "Focus, links, buttons, active tabs and panels"
+			"$description": "Focus, links, buttons, badges, markers of the active view and panel"
 		},
 		"accent-hover": {
 			"$value": "{palette.lavender}"
