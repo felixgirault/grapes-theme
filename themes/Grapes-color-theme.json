@@ -4,7 +4,10 @@
 	"semanticHighlighting": true,
 	"semanticTokenColors": {
 		"enumMember": "#8cd6d8",
+		"namespace": "#86b0de",
+		"property.declaration": "#bd9bdd",
 		"variable.readonly": "#8cd6d8",
+		"variable.readonly.local": "#f2f4f6",
 		"property.readonly": "#8cd6d8"
 	},
 	"colors": {

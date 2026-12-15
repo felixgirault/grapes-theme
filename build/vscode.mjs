@@ -107,9 +107,14 @@ const workbenchRoles = {
 	'terminal.ansiBrightWhite': 'terminal.bright-white'
 };
 
+// VS Code falls back to its own scopes for semantic tokens, which miss
+// object keys (white) and namespaces, and turn every const local cyan.
 const semanticRoles = {
 	enumMember: 'syntax.constant',
+	namespace: 'syntax.type',
+	'property.declaration': 'syntax.property',
 	'variable.readonly': 'syntax.constant',
+	'variable.readonly.local': 'syntax.text',
 	'property.readonly': 'syntax.constant'
 };
 
