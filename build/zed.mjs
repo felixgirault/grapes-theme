@@ -41,7 +41,24 @@ const styleRoles = {
 	'editor.document_highlight.write_background': 'ui.selection-match',
 	'search.match_background': 'ui.selection',
 	'terminal.background': 'ui.background',
-	'terminal.foreground': 'ui.foreground'
+	'terminal.foreground': 'ui.foreground',
+	'terminal.ansi.background': 'ui.background',
+	'terminal.ansi.black': 'terminal.black',
+	'terminal.ansi.red': 'terminal.red',
+	'terminal.ansi.green': 'terminal.green',
+	'terminal.ansi.yellow': 'terminal.yellow',
+	'terminal.ansi.blue': 'terminal.blue',
+	'terminal.ansi.magenta': 'terminal.magenta',
+	'terminal.ansi.cyan': 'terminal.cyan',
+	'terminal.ansi.white': 'terminal.white',
+	'terminal.ansi.bright_black': 'terminal.bright-black',
+	'terminal.ansi.bright_red': 'terminal.bright-red',
+	'terminal.ansi.bright_green': 'terminal.bright-green',
+	'terminal.ansi.bright_yellow': 'terminal.bright-yellow',
+	'terminal.ansi.bright_blue': 'terminal.bright-blue',
+	'terminal.ansi.bright_magenta': 'terminal.bright-magenta',
+	'terminal.ansi.bright_cyan': 'terminal.bright-cyan',
+	'terminal.ansi.bright_white': 'terminal.bright-white'
 };
 
 // Zed's highlight names come from Tree-sitter captures; this covers every
