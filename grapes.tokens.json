@@ -211,7 +211,7 @@
 				},
 				"alpha": 0.4
 			},
-			"$description": "Current search match, apart from the selection"
+			"$description": "Search matches, apart from the selection: the current one in VS Code, all of them in Zed"
 		}
 	},
 	"bracket": {

@@ -23,7 +23,7 @@
     },
     "engines": {
         "vscode": "^1.60.0",
-        "node": ">=20"
+        "node": ">=22.3"
     },
     "scripts": {
         "build": "node build/build.mjs",

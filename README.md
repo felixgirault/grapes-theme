@@ -26,5 +26,5 @@ Colors live in `grapes.tokens.json`, in the [Design Tokens](https://www.designto
 Editor themes are generated from it, never edited by hand:
 
 1. Edit `grapes.tokens.json`, or the role mappings in `build/vscode.mjs` (VS Code window colors and scopes) and `build/zed.mjs` (Zed interface colors and highlight names).
-2. Run `npm run build` to regenerate `themes/` (VS Code) and `zed/` (Zed), and commit them with your change: both editors load these files straight from the repository.
+2. Run `npm run build` to regenerate `themes/` (VS Code) and `zed/` (Zed), and commit them with your change: the Zed extension and the VS Code package are both made from these files.
 3. Run `npm test`: it also fails when a generated theme is out of date.
