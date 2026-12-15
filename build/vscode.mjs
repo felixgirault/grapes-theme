@@ -18,6 +18,9 @@ const workbenchRoles = {
 	'editorBracketHighlight.foreground6': 'bracket.level-6',
 	'editorLineNumber.foreground': 'ui.gutter',
 	'editorLineNumber.activeForeground': 'ui.foreground-muted',
+	// Older VS Code versions, down to engines.vscode, only read these two.
+	'editorIndentGuide.background': 'ui.guide',
+	'editorIndentGuide.activeBackground': 'ui.gutter',
 	'editorIndentGuide.background1': 'ui.guide',
 	'editorIndentGuide.activeBackground1': 'ui.gutter',
 	'editor.wordHighlightBackground': 'ui.selection-match',

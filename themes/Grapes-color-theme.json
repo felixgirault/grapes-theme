@@ -27,6 +27,8 @@
 		"editorBracketHighlight.foreground6": "#55b991",
 		"editorLineNumber.foreground": "#627487",
 		"editorLineNumber.activeForeground": "#d0d6dd",
+		"editorIndentGuide.background": "#313943",
+		"editorIndentGuide.activeBackground": "#627487",
 		"editorIndentGuide.background1": "#313943",
 		"editorIndentGuide.activeBackground1": "#627487",
 		"editor.wordHighlightBackground": "#8cd6d822",
