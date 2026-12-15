@@ -45,11 +45,3 @@ Article.propTypes = {
 	title: PropTypes.string.isRequired,
 	body: PropTypes.string.isRequired
 };
-
-
-
-
-
-
-
-
