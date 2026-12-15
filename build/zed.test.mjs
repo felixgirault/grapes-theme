@@ -63,3 +63,15 @@ test('writes the extension manifest from package.json', () => {
 		/^repository = "https:\/\/github\.com\/someone\/grapes-theme"$/m
 	);
 });
+
+test('asks for a repository URL instead of crashing on the short form', () => {
+	assert.throws(
+		() =>
+			zedExtensionToml({
+				version: '1.2.0',
+				author: 'Someone',
+				repository: 'github:someone/grapes-theme'
+			}),
+		/needs a repository\.url/
+	);
+});

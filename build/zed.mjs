@@ -167,6 +167,14 @@ export const zedThemeFromTokens = (tokens, { author }) => ({
 
 const tomlString = (value) => JSON.stringify(value);
 
+const urlFromRepository = (repository) => {
+	if (typeof repository?.url !== 'string') {
+		throw new Error('package.json needs a repository.url for the Zed manifest');
+	}
+
+	return repository.url.replace(/\.git$/, '');
+};
+
 export const zedExtensionToml = ({ version, author, repository }) =>
 	[
 		'id = "grapes-theme"',
@@ -175,6 +183,6 @@ export const zedExtensionToml = ({ version, author, repository }) =>
 		'schema_version = 1',
 		`authors = [${tomlString(author)}]`,
 		'description = "A calm and clutter-free dark theme"',
-		`repository = ${tomlString(repository.url.replace(/\.git$/, ''))}`,
+		`repository = ${tomlString(urlFromRepository(repository))}`,
 		''
 	].join('\n');
