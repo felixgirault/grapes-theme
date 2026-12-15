@@ -1,4 +1,5 @@
 import { emphasisStyles } from './emphasis.mjs';
+import { valuesFromRoles } from './roles.mjs';
 import { colorAt, styleAt } from './tokens.mjs';
 
 const styleRoles = {
@@ -129,11 +130,6 @@ const highlightFromRole = (tokens, role) => ({
 	...highlightFromStyle(styleAt(tokens, role))
 });
 
-const mappedValues = (roles, valueFromRole) =>
-	Object.fromEntries(
-		Object.entries(roles).map(([key, role]) => [key, valueFromRole(role)])
-	);
-
 export const zedThemeFromTokens = (tokens, { author }) => ({
 	$schema: 'https://zed.dev/schema/themes/v0.2.0.json',
 	name: 'Grapes',
@@ -143,7 +139,7 @@ export const zedThemeFromTokens = (tokens, { author }) => ({
 			name: 'Grapes',
 			appearance: 'dark',
 			style: {
-				...mappedValues(styleRoles, (role) => colorAt(tokens, role)),
+				...valuesFromRoles(styleRoles, (role) => colorAt(tokens, role)),
 				accents: [1, 2, 3, 4, 5, 6].map((level) =>
 					colorAt(tokens, `bracket.level-${level}`)
 				),
@@ -155,8 +151,8 @@ export const zedThemeFromTokens = (tokens, { author }) => ({
 					}
 				],
 				syntax: {
-					...mappedValues(syntaxRoles, (role) => highlightFromRole(tokens, role)),
-					...mappedValues(emphasisNames, (style) =>
+					...valuesFromRoles(syntaxRoles, (role) => highlightFromRole(tokens, role)),
+					...valuesFromRoles(emphasisNames, (style) =>
 						highlightFromStyle(emphasisStyles[style])
 					)
 				}

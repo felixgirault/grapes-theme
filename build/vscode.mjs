@@ -1,4 +1,5 @@
 import { emphasisStyles } from './emphasis.mjs';
+import { valuesFromRoles } from './roles.mjs';
 import { colorAt, styleAt } from './tokens.mjs';
 
 const workbenchRoles = {
@@ -340,9 +341,7 @@ const tokenColorFromRule = (tokens, { name, role, scopes }) => {
 };
 
 const colorsFromRoles = (tokens, roles) =>
-	Object.fromEntries(
-		Object.entries(roles).map(([key, role]) => [key, colorAt(tokens, role)])
-	);
+	valuesFromRoles(roles, (role) => colorAt(tokens, role));
 
 export const vscodeThemeFromTokens = (tokens) => ({
 	$schema: 'vscode://schemas/color-theme',
