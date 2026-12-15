@@ -35,7 +35,8 @@ test('fails the check on a stale theme until it is rebuilt', (t) => {
 	const copy = copiedRepository();
 	t.after(() => rmSync(copy, { recursive: true, force: true }));
 
-	assert.equal(build(copy, '--check').status, 0);
+	const fresh = build(copy, '--check');
+	assert.equal(fresh.status, 0, fresh.stderr);
 
 	appendFileSync(join(copy, 'themes/Grapes-color-theme.json'), ' ');
 	const stale = build(copy, '--check');
