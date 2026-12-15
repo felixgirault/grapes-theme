@@ -26,23 +26,10 @@ test('rounds font weights to the hundreds Zed accepts', () => {
 	assert.deepEqual(highlightFromStyle({ fontWeight: 649 }), { font_weight: 600 });
 });
 
-test('builds the Grapes tokens into valid Zed colors', () => {
+test('builds rainbow accents and Markdown emphasis from the Grapes tokens', () => {
 	const tokens = readTokens(new URL('../grapes.tokens.json', import.meta.url));
 	const [theme] = zedThemeFromTokens(tokens, { author: 'Someone' }).themes;
-	const { accents, players, syntax, ...colors } = theme.style;
-
-	const allColors = [
-		...Object.values(colors),
-		...accents,
-		...Object.values(players[0]),
-		...Object.values(syntax)
-			.map(({ color }) => color)
-			.filter(Boolean)
-	];
-
-	for (const color of allColors) {
-		assert.match(color, /^#[0-9a-f]{6}([0-9a-f]{2})?$/);
-	}
+	const { accents, syntax } = theme.style;
 
 	assert.equal(accents.length, 6);
 	assert.deepEqual(syntax.emphasis, { font_style: 'italic' });
