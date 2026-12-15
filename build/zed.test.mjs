@@ -40,7 +40,7 @@ test('writes the extension manifest from package.json', () => {
 	const toml = zedExtensionToml({
 		version: '1.2.0',
 		author: 'Ana "A" Lee',
-		repository: { url: 'https://github.com/someone/grapes-theme.git' }
+		repository: { url: 'git+https://github.com/someone/grapes-theme.git' }
 	});
 
 	assert.match(toml, /^version = "1\.2\.0"$/m);

@@ -168,7 +168,7 @@ const urlFromRepository = (repository) => {
 		throw new Error('package.json needs a repository.url for the Zed manifest');
 	}
 
-	return repository.url.replace(/\.git$/, '');
+	return repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
 };
 
 export const zedExtensionToml = ({ version, author, repository }) =>
