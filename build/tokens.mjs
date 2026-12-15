@@ -116,7 +116,6 @@ const styleFromExtension = ({ fontStyle, fontWeight } = {}) => {
 	};
 };
 
-// The style of a role, with its font weight as a number.
 export const styleAt = (tokens, path) =>
 	withTokenPath(path, () =>
 		styleFromExtension(tokenAt(tokens, path).$extensions?.[extensionKey])

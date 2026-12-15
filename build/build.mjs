@@ -1,5 +1,3 @@
-// Generates every editor theme from grapes.tokens.json.
-// `node build/build.mjs --check` fails instead of writing when a theme is stale.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readTokens } from './tokens.mjs';
 import { vscodeThemeFromTokens } from './vscode.mjs';
